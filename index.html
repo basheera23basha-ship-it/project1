@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+  <style>
+    .nameError, .emailError, .passwordError {
+      color: red;
+      display: none;
+    }
+  </style>
+</head>
+
+<body >
+    <h1 class="text-3xl mb-5">Registration Form</h1>
+
+    <form id="registrationForm">
+      <h3>Name</h3>
+      <input type="text" id="name"><br>
+      <span class="nameError">Name must contain only letters</span>
+
+      <h3>Email</h3>
+      <input type="text" id="email"><br>
+      <span class="emailError">Please provide a valid Gmail address</span>
+
+      <h3>Password</h3>
+      <input type="password" id="password"><br>
+      <span class="passwordError">Password must be characters</span><br>
+
+      <input type="submit" id="submit" class="mt-5">
+    </form>
+  </div>
+
+  <script>
+    var submit = document.getElementById("submit");
+
+    submit.addEventListener("click", function(event) {
+      event.preventDefault();
+
+      var nameRegex = /^[a-zA-Z]+$/;
+      var emailRegex = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+      var passwordRegex = /^\d{10}$/;
+
+      var name = document.getElementById("name");
+      var email = document.getElementById("email");
+      var password = document.getElementById("password");
+
+      var validate = true;
+
+      if (!nameRegex.test(name.value)) {
+        document.querySelector(".nameError").style.display = "inline";
+        validate = false;
+      } else {
+        document.querySelector(".nameError").style.display = "none";
+      }
+
+      if (!emailRegex.test(email.value)) {
+        document.querySelector(".emailError").style.display = "inline";
+        validate = false;
+      } else {
+        document.querySelector(".emailError").style.display = "none";
+      }
+
+      if (!passwordRegex.test(password.value)) {
+        document.querySelector(".passwordError").style.display = "inline";
+        validate = false;
+      } else {
+        document.querySelector(".passwordError").style.display = "none";
+      }
+
+      if (validate) {
+        alert("Form submitted successfully");
+        // Optionally: document.getElementById("registrationForm").submit();
+      }
+    });
+  </script>
+
+</body>
+</html>
